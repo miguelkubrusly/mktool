@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# commit-msg hook for mktool — enforce Conventional Commits + extensions
+
+MSG_FILE="$1"
+TITLE="$(head -n1 "$MSG_FILE")"
+
+MAX_TITLE_LENGTH=50
+TYPES="feat|fix|chore|docs|style|refactor|perf|ci|test|build"
+
+# regex for Conventional Commits + optional gitmoji prefix
+regex="^(:[a-zA-Z0-9_+-]+:\s)?($TYPES)(\([a-z0-9_-]+\))?!?:\s.{1,$MAX_TITLE_LENGTH}$"
+
+if ! echo "$TITLE" | grep -Eq "$regex"; then
+  echo "❌ Invalid commit message."
+  echo "Follow Conventional Commits 1.0.0 + mktool extensions."
+  echo "Examples:"
+  echo "  :sparkles: feat(cli): add pt-BR alias resolution"
+  echo "  fix(core): correct config loader default path"
+  echo "  chore!: drop Python 3.11 support"
+  exit 1
+fi
+

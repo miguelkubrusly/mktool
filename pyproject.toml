@@ -1,0 +1,20 @@
+[project]
+name = "mktool"
+version = "0.0.1"
+description = "Personal Python toolkit: modular, strongly typed, plugin-extensible. Official naming in English, with PT-BR CLI aliases."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "Miguel Kubrusly", email = "125589621+miguelkubrusly@users.noreply.github.com" },
+]
+keywords = [
+    "cli",
+    "toolkit",
+    "plugins",
+    "typed",
+    "python",
+    "aliases",
+    "bilingual",
+    "pt-BR",
+]
